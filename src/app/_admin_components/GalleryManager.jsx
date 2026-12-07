@@ -72,7 +72,7 @@ export default function GalleryManager() {
   };
 
   useEffect(() => {
-    fetchData();
+    Promise.resolve().then(() => fetchData());
   }, []);
 
   // Handle file selection

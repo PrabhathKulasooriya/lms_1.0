@@ -167,7 +167,7 @@ const RegisterPage = () => {
                   value={formData.fname}
                   disabled={loading}
                   onChange={handleChange}
-                  placeholder="Isuru"
+                  placeholder="John"
                   className="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 text-sm placeholder-slate-400 focus:bg-white focus:border-[#0b408e] focus:ring-2 focus:ring-[#0b408e]/20 outline-none transition duration-200 disabled:opacity-60"
                 />
               </div>
@@ -189,7 +189,7 @@ const RegisterPage = () => {
                   value={formData.lname}
                   disabled={loading}
                   onChange={handleChange}
-                  placeholder="Prabhath"
+                  placeholder="Doe"
                   className="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 text-sm placeholder-slate-400 focus:bg-white focus:border-[#0b408e] focus:ring-2 focus:ring-[#0b408e]/20 outline-none transition duration-200 disabled:opacity-60"
                 />
               </div>

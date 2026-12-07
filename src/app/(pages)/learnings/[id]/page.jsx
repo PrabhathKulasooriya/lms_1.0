@@ -74,8 +74,7 @@ export default async function LearningPage({ params, searchParams }) {
   }
 
   // Helper to render the restriction UI
-  const AccessRestricted = ({
-    title,
+  const renderAccessRestricted = ({
     message,
     buttonText = "Browse Courses",
   }) => (
@@ -116,19 +115,18 @@ export default async function LearningPage({ params, searchParams }) {
 
   // 1. Check if enrollment exists at all
   if (!enrollment) {
-    return (
-      <AccessRestricted message="You are not enrolled in" buttonText="enroll" />
-    );
+    return renderAccessRestricted({
+      message: "You are not enrolled in",
+      buttonText: "enroll",
+    });
   }
 
   // 2. Check if the existing enrollment is active
   if (enrollment.is_active === false) {
-    return (
-      <AccessRestricted
-        message="Your access has expired or is currently inactive for"
-        buttonText="contact"
-      />
-    );
+    return renderAccessRestricted({
+      message: "Your access has expired or is currently inactive for",
+      buttonText: "contact",
+    });
   }
 
   // 3. ── Enrolled view ──────────────────────────────────────────────────────

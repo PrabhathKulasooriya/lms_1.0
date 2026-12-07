@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 
@@ -16,22 +16,7 @@ function VerifyEmailForm() {
   const inputRefs = useRef([]);
   const hasRequested = useRef(false);
 
-  // Send OTP automatically on first mount
-  useEffect(() => {
-    if (email && !hasRequested.current){
-      hasRequested.current = true;
-      sendOtp(true);
-    } 
-  }, [email]);
-
-  // Countdown timer for resend cooldown
-  useEffect(() => {
-    if (countdown <= 0) return;
-    const timer = setInterval(() => setCountdown((c) => c - 1), 1000);
-    return () => clearInterval(timer);
-  }, [countdown]);
-
-  const sendOtp = async (silent = false) => {
+  const sendOtp = useCallback(async (silent = false) => {
     if (!email) return;
     setSending(true);
     const toastId = silent ? null : toast.loading("Sending new code...");
@@ -54,7 +39,22 @@ function VerifyEmailForm() {
     } finally {
       setSending(false);
     }
-  };
+  }, [email, type]);
+
+  // Send OTP automatically on first mount
+  useEffect(() => {
+    if (email && !hasRequested.current){
+      hasRequested.current = true;
+      sendOtp(true);
+    } 
+  }, [email, sendOtp]);
+
+  // Countdown timer for resend cooldown
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const timer = setInterval(() => setCountdown((c) => c - 1), 1000);
+    return () => clearInterval(timer);
+  }, [countdown]);
 
   const handleInput = (index, value) => {
     if (!/^\d?$/.test(value)) return; // digits only

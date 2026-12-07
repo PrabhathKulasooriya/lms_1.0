@@ -39,7 +39,7 @@ export function CartProvider({ children }) {
 
   // Re-fetch cart whenever auth status changes
   useEffect(() => {
-    fetchCart();
+    Promise.resolve().then(() => fetchCart());
   }, [fetchCart]);
 
   const addToCart = async (courseId, courseTitle) => {

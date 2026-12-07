@@ -24,7 +24,7 @@ export default function PendingSlips() {
   };
 
   useEffect(() => {
-    fetchSlips();
+    Promise.resolve().then(() => fetchSlips());
   }, []);
 
   if (loading) {

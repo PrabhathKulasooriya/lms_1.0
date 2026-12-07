@@ -85,7 +85,7 @@ export default function BankSlipReview() {
   };
 
   useEffect(() => {
-    fetchBankSlips();
+    Promise.resolve().then(() => fetchBankSlips());
   }, []);
 
   // Filter and sort bank slips by created_at descending

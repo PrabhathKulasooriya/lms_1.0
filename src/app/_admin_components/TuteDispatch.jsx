@@ -123,7 +123,7 @@ const TuteDispatch = () => {
   }, [debouncedSearch, tuteFilter]);
 
   useEffect(() => {
-    loadEnrollments();
+    Promise.resolve().then(() => loadEnrollments());
   }, [loadEnrollments]);
 
   const handleUpdateStatus = async (enrollment) => {

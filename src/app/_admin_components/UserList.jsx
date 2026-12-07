@@ -47,20 +47,21 @@ const Modal = ({ isOpen, onClose, title, children }) => {
 };
 
 // ─── View Details Component ──────────────────────────────────────────────────
-const ViewDetails = ({ user }) => {
-  const Item = ({ icon: Icon, label, value }) => (
-    <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
-      <div className="mt-1 text-blue-600">
-        <Icon size={16} />
-      </div>
-      <div>
-        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-          {label}
-        </p>
-        <p className="text-sm font-medium text-gray-900">{value || "—"}</p>
-      </div>
+const Item = ({ icon: Icon, label, value }) => (
+  <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+    <div className="mt-1 text-blue-600">
+      <Icon size={16} />
     </div>
-  );
+    <div>
+      <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+        {label}
+      </p>
+      <p className="text-sm font-medium text-gray-900">{value || "—"}</p>
+    </div>
+  </div>
+);
+
+const ViewDetails = ({ user }) => {
 
   return (
     <div className="space-y-3">
@@ -387,7 +388,7 @@ const UserList = () => {
   }, [page, debouncedSearch, roleFilter]);
 
   useEffect(() => {
-    loadUsers();
+    Promise.resolve().then(() => loadUsers());
   }, [loadUsers]);
 
   const handleRoleFilter = (value) => {

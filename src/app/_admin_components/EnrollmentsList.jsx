@@ -65,8 +65,10 @@ const UserSearchCombobox = ({ value, onChange }) => {
 
   useEffect(() => {
     if (!query.trim()) {
-      setResults([]);
-      setOpen(false);
+      Promise.resolve().then(() => {
+        setResults([]);
+        setOpen(false);
+      });
       return;
     }
     clearTimeout(debounceRef.current);
@@ -154,7 +156,7 @@ const UserSearchCombobox = ({ value, onChange }) => {
         <ul className="mt-1.5 w-full bg-white border border-gray-100 rounded-xl shadow-lg overflow-hidden max-h-56 overflow-y-auto">
           {results.length === 0 && !loading ? (
             <li className="px-4 py-3 text-sm text-gray-400 text-center">
-              No users found for "{query}"
+              No users found for &ldquo;{query}&rdquo;
             </li>
           ) : (
             results.map((user) => (
@@ -503,7 +505,7 @@ const EnrollmentList = ({ courses = [] }) => {
   }, [page, debouncedSearch, statusFilter]);
 
   useEffect(() => {
-    loadEnrollments();
+    Promise.resolve().then(() => loadEnrollments());
   }, [loadEnrollments]);
 
   const handleCreate = async (formData) => {

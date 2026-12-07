@@ -106,7 +106,7 @@ const FounderSection = () => {
             {/* Quote Footer */}
             <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
               <p className="text-xs text-slate-500 italic">
-                "Our goal is to make Ordinary Level Commerce easy, clear, and high-scoring for every student."
+                &ldquo;Our goal is to make Ordinary Level Commerce easy, clear, and high-scoring for every student.&rdquo;
               </p>
               <div className="w-2.5 h-2.5 rounded-full bg-[#9fe03c]" />
             </div>
